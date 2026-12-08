@@ -1,0 +1,17 @@
+spring:
+  application:
+    name: insightiq
+  datasource:
+    url: jdbc:postgresql://localhost:5434/insightiq
+    username: postgres
+    password: ${DB_PASSWORD:insightiq123}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 6MB
+server:
+  port: 8080

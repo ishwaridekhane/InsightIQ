@@ -1,0 +1,35 @@
+services:
+  database:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: insightiq123
+      POSTGRES_DB: insightiq
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d insightiq"]
+      interval: 5s
+      timeout: 5s
+      retries: 15
+
+  backend:
+    image: insightiq-backend:latest
+    build: .
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://database:5432/insightiq
+      DB_PASSWORD: insightiq123
+    depends_on:
+      database:
+        condition: service_healthy
+
+  frontend:
+    image: insightiq-frontend:latest
+    build: ./frontend
+    ports:
+      - "127.0.0.1:4202:80"
+    depends_on:
+      - backend
+
+volumes:
+  postgres_data:
