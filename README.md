@@ -53,6 +53,10 @@ Dates use YYYY-MM-DD and monetary values are in INR.
 
 Monthly, category and regional aggregations are calculated in the Java service layer.
 
+## Usage notes
+
+Supports the sales CSV schema shown above, with up to 10,000 rows and 5 MB per upload. Importing a new dataset replaces the current dataset.
+
 ## Getting started
 
 Prerequisites: Java 17 or newer, Maven and Docker Desktop with Compose.
@@ -70,13 +74,6 @@ For local Kubernetes, build the images, create the `insightiq` namespace and the
 kubectl -n insightiq apply -f k8s/deployment.yaml
 kubectl -n insightiq port-forward service/frontend 4202:80
 ```
-
-## Limitations
-
-- Supports the defined sales CSV schema, up to 10,000 rows and 5 MB.
-- New uploads replace the current dataset.
-- Profit represents gross profit, not net income.
-- No authentication or configured horizontal autoscaling; intended for local demonstration.
 
 ## Author
 
